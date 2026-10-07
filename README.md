@@ -18,6 +18,6 @@ CV -> Digital Twin -> GenAI -> Dashboard
 6. Open http://localhost:8000/docs
 
 ## Team
-- Name 1: Computer Vision
-- Name 2: Digital Twin
-- Name 3: GenAI + Backend
+- Samarth: Computer Vision
+-Nishanth: Digital Twin
+- Amogh: GenAI + Backend
