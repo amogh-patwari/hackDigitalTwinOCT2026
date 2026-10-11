@@ -1,0 +1,4 @@
+LLM_PROVIDER=openai
+LLM_API_KEY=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
+LLM_MODEL=gpt-4o-mini
+LLM_BASE_URL=https://api.openai.com/v1
