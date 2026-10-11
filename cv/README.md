@@ -1,4 +1,4 @@
-# Room CV Module (Digital Twin)
+# Room CV Module 
 
 Computer vision module that detects people, seats and room objects (fans, windows, lights, doors, etc.) from a room image, video or webcam using **YOLO-World** (built on PyTorch). It outputs a JSON file that is passed to the Digital Twin module.
 
