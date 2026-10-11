@@ -1,5 +1,6 @@
 import json
 import logging
+from json_repair import repair_json
 
 from llm import ask_llm
 from schemas import GenAIInput, GenAIOutput, Recommendation
@@ -31,12 +32,19 @@ Respond with ONLY valid JSON, no markdown, no extra text, in this shape:
 
 
 def _extract_json(raw: str) -> dict:
-    """Pull the JSON object out of the model's reply, even if it adds fences/text."""
+    """Pull the JSON object out of the model's reply, even if it is slightly broken."""
     text = raw.replace("```json", "").replace("```", "").strip()
     start, end = text.find("{"), text.rfind("}")
-    if start == -1 or end == -1:
+    if start == -1:
         raise ValueError("No JSON object found in model reply")
-    return json.loads(text[start : end + 1])
+    text = text[start : end + 1] if end > start else text[start:]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        fixed = json.loads(repair_json(text))
+        if not isinstance(fixed, dict):
+            raise ValueError("Repaired JSON is not an object")
+        return fixed
 
 
 def _tariff(data: GenAIInput) -> float:
@@ -111,8 +119,20 @@ def _fallback(data: GenAIInput, reason: str = "") -> GenAIOutput:
 def analyze_room(data: GenAIInput) -> GenAIOutput:
     payload = data.model_dump()
     try:
-        raw = ask_llm(SYSTEM_PROMPT, json.dumps(payload), max_tokens=1000)
-        parsed = _extract_json(raw)
+        parsed = None
+        last_err = None
+        for attempt in range(2):  # try twice
+            raw = ask_llm(SYSTEM_PROMPT, json.dumps(payload), max_tokens=4000)
+            print(f"RAW MODEL REPLY (attempt {attempt + 1}):", repr(raw))
+            try:
+                parsed = _extract_json(raw)
+                break
+            except Exception as e:
+                last_err = e
+
+        if parsed is None:
+            raise last_err
+
         recs = _build_recommendations(parsed.get("recommendations", []), data)
         if not recs:
             raise ValueError("Model returned no usable recommendations")
@@ -125,3 +145,4 @@ def analyze_room(data: GenAIInput) -> GenAIOutput:
     except Exception as e:  # network error, bad key, bad JSON, etc.
         log.warning("GenAI failed, using fallback: %s", e)
         return _fallback(data, str(e))
+        
