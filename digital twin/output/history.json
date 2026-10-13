@@ -1,0 +1,49 @@
+[
+  {
+    "room_id": "ROOM_101",
+    "timestamp": "2026-10-13T19:51:20+05:30",
+    "utilisation_pct": 0.0,
+    "energy_kwh_est": 1.595,
+    "cost_inr_est": 12.76,
+    "co2_kg_est": 1.132,
+    "alerts": [
+      "ROOM_101: 3 appliance(s) on (ac, fan, light) with nobody in the room, about 1.595 kWh / Rs 12.76 wasted over 1 h"
+    ],
+    "data_source": "estimated",
+    "people_count": 0,
+    "waste_kwh_est": 1.595,
+    "waste_cost_inr_est": 12.76
+  },
+  {
+    "room_id": "ROOM_101",
+    "timestamp": "2026-10-13T19:51:57+05:30",
+    "utilisation_pct": 0.0,
+    "energy_kwh_est": 1.595,
+    "cost_inr_est": 12.76,
+    "co2_kg_est": 1.132,
+    "alerts": [
+      "ROOM_101: low utilisation, only 0.0% of seats in use",
+      "ROOM_101: AC is on while only 0.0% of seats are in use"
+    ],
+    "data_source": "estimated",
+    "people_count": 15,
+    "waste_kwh_est": 0.0,
+    "waste_cost_inr_est": 0.0
+  },
+  {
+    "room_id": "ROOM_101",
+    "timestamp": "2026-10-13T19:54:00+05:30",
+    "utilisation_pct": 0.0,
+    "energy_kwh_est": 1.595,
+    "cost_inr_est": 12.76,
+    "co2_kg_est": 1.132,
+    "alerts": [
+      "ROOM_101: low utilisation, only 0.0% of seats in use",
+      "ROOM_101: AC is on while only 0.0% of seats are in use"
+    ],
+    "data_source": "estimated",
+    "people_count": 9,
+    "waste_kwh_est": 0.0,
+    "waste_cost_inr_est": 0.0
+  }
+]

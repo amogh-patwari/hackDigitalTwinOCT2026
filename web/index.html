@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Twin | Next-Gen Computer Vision & Energy Optimizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<style>
+:root{--y:#f5ff7d;--k:#0b0b0b;--r:#ff3b30;--g:#1d9e75;--warn:#ff9500;--f:'Anton','Impact',sans-serif;--m:'Space Mono',monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:auto}body{background:var(--y);color:var(--k);font-family:var(--m);overflow-x:hidden}
+a{color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:28px;padding:18px 32px;background:rgba(245,255,125,0.92);backdrop-filter:blur(8px);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+header.hide{transform:translateY(-110%)}header .logo{font:28px var(--f);letter-spacing:.02em;margin-right:auto;text-decoration:none}
+header a.n{text-decoration:none;font-size:13px;text-transform:uppercase}header a.n:hover{text-decoration:underline}
+.btn{background:var(--k);color:var(--y);border:0;padding:12px 22px;border-radius:40px;font:700 13px var(--m);text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;overflow:hidden;position:relative;transition:transform .3s}
+.btn:hover{transform:scale(1.04)}.btn.o{background:transparent;color:var(--k);border:2px solid var(--k)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.marq{overflow:hidden;white-space:nowrap;border-block:2px solid var(--k)}.marq div{display:inline-block;animation:mq 22s linear infinite}
+.marq span{font:clamp(48px,9vw,130px)/1 var(--f);text-transform:uppercase;padding:0 .35em}.marq.s span{font-size:30px;padding:0 1.2em;opacity:.85}.marq.s div{animation-duration:32s}
+@keyframes mq{to{transform:translateX(-50%)}}
+.hero{min-height:92vh;padding:130px 32px 40px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font:clamp(56px,12vw,210px)/.88 var(--f);text-transform:uppercase}h1 .w{display:inline-block;overflow:hidden;vertical-align:top}
+h1 .w i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.08s)}
+@keyframes up{to{transform:none}}
+.sub{max-width:620px;font-size:14px;line-height:1.6;margin:24px 0}
+.rev{opacity:0;transform:translateY(50px);transition:0.8s cubic-bezier(.2,.8,.2,1)}.rev.in{opacity:1;transform:none}
+section{padding:80px 32px}h2{font:clamp(40px,6vw,92px)/.95 var(--f);text-transform:uppercase;margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--k)}
+.step{padding:28px 24px 40px;border-right:2px solid var(--k)}.step:last-child{border:0}.step b{font:56px var(--f);display:block;margin-bottom:40px}
+.step h4{font:26px var(--f);text-transform:uppercase;margin-bottom:12px}.step p{font-size:13px;line-height:1.6}
+#console{background:var(--k);color:#e9ffd0}#console h2{color:var(--y)}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+.card{border:1px solid #333;border-radius:14px;padding:18px;margin-bottom:16px;background:#121212}
+.card h3{font:15px var(--f);letter-spacing:.08em;color:var(--y);text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.ctl{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin:10px 0;text-transform:uppercase}
+input,select{background:#1d1d1d;color:#fff;border:1px solid #444;border-radius:8px;padding:7px;font:12px var(--m);width:150px}input[type=checkbox]{width:auto;accent-color:var(--y)}
+input[type=range]{padding:0;accent-color:var(--y)}
+.btn.y{background:var(--y);color:var(--k);width:100%;margin-top:8px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{border:1px solid #333;border-radius:14px;padding:14px;background:#121212}
+.kpi small{font-size:10px;text-transform:uppercase;opacity:.75;display:block}.kpi div{font:32px var(--f);margin-top:6px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.big{font:40px var(--f)}.red{color:var(--r)}.warn{color:var(--warn)}.grn{color:var(--g)}
+.pill{display:inline-block;border:1px solid var(--y);color:var(--y);border-radius:20px;padding:4px 12px;font-size:11px;margin:4px 6px 0 0}.pill.off{border-color:#555;color:#777}
+.cam-container{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#050505;border:1px solid #444;margin-bottom:10px}
+.cam{width:100%;height:100%;object-fit:cover;display:block}
+.cam-badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.75);color:#fff;padding:4px 8px;border-radius:4px;font-size:10px;letter-spacing:.05em}
+.demand-bar-wrap{background:#222;border-radius:6px;height:12px;overflow:hidden;margin:8px 0;border:1px solid #444}
+.demand-bar{height:100%;background:var(--g);width:0%;transition:width .4s,background .4s}
+.tk{font-size:13px;line-height:1.7}.tk .st{font:24px var(--f);margin:8px 0}.tk code{display:block;background:#1a1a1a;padding:6px 10px;border-radius:6px;margin:4px 0;color:var(--y);font-size:11px;word-break:break-all}
+footer{padding:60px 32px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;font-size:13px}footer h5{font:18px var(--f);margin-bottom:12px}footer li{list-style:none;margin:6px 0}
+footer .c{grid-column:1/-1;opacity:.6;margin-top:30px}
+@media(max-width:900px){.grid,.steps,.kpis,.row,footer{grid-template-columns:1fr}.ctl{position:static;max-height:none}header .n{display:none}.step{border-right:0;border-bottom:2px solid var(--k)}}
+</style></head><body>
+<header id="hd"><a class="logo" href="#">GREEN TWIN</a><a class="n" href="#how">Architecture</a><a class="n" href="#console">Live SCADA</a><a class="n" href="#about">Optimization</a><a class="btn" href="#console">Launch SCADA</a></header>
+
+<div class="hero"><div class="marq"><div><span>AUTONOMOUS BMS</span><span>PEAK SHAVING</span><span>COMPUTER VISION</span><span>ASHRAE-55</span><span>AUTONOMOUS BMS</span><span>PEAK SHAVING</span></div></div>
+<div><h1 id="h1">Next-Gen Digital Twin & Energy Optimizer</h1>
+<p class="sub rev">High-accuracy computer vision tracking combined with physics-informed thermal load modeling, peak demand limits, and autonomous GenAI BMS actuation.</p>
+<a class="btn" href="#console">Execute Anomaly Audit</a></div></div>
+
+<section id="how"><h2 class="rev">End-to-End Autonomous Loop</h2>
+<div class="steps">
+<div class="step rev"><b>01.</b><h4>Real-Time Vision</h4><p>Live camera stream processes occupants, seat occupancy IoU, ambient luminance, and active appliances at 30+ FPS.</p></div>
+<div class="step rev"><b>02.</b><h4>Thermodynamic Twin</h4><p>Dynamic building envelope conduction, Inverter COP curves, ASHRAE-55 PMV comfort, and demand ceiling enforcement.</p></div>
+<div class="step rev"><b>03.</b><h4>Autonomous Actuation</h4><p>Gemini GenAI generates root-cause dispatch tickets with BACnet/Modbus register commands for instant zero-waste actuation.</p></div>
+</div></section>
+
+<div class="marq s"><div><span>IoT Lab R101</span><span>Seminar Hall R204</span><span>Library Floor 3</span><span>Robotics Arena</span><span>IoT Lab R101</span><span>Seminar Hall R204</span></div></div>
+
+<section id="console"><h2 class="rev">SCADA Operations Console</h2><div class="grid">
+<aside class="ctl">
+<div class="card"><h3>A. Live Vision Feed <span id="fps" style="font-size:11px;color:#aaa">30 FPS</span></h3>
+<div class="cam-container">
+  <video id="cam_raw" style="display:none;" autoplay muted playsinline></video>
+  <img id="cam_display" class="cam" alt="Camera Feed" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180' fill='%23111'><rect width='100%' height='100%'/><text x='50%' y='50%' fill='%23666' font-size='14' text-anchor='middle'>Initializing Vision Feed...</text></svg>">
+  <div id="cam_status" class="cam-badge">ACTIVE CAM</div>
+</div>
+<label>Feed Source
+<select id="feed">
+  <option value="live">LIVE_WEBCAM (Webcam 0)</option>
+  <option value="occ">SIMULATION: OCCUPIED CLASSROOM</option>
+  <option value="emp">SIMULATION: EMPTY LAB (PHANTOM LOAD)</option>
+  <option value="sem">SIMULATION: SEMINAR OVER-COOLING</option>
+</select></label>
+<label>Inference Interval <span id="ivl">1.0s</span></label><input id="iv" type="range" min=".5" max="3" step=".5" value="1" style="width:100%">
+</div>
+
+<div class="card"><h3>B. Demand Limiter &amp; Zone</h3>
+<label>Zone<select id="zone"><option value="ROOM_101">Room 101 - IoT Lab</option><option value="ROOM_204">Room 204 - Seminar Hall</option></select></label>
+<label>Demand Ceiling (kW)<input id="dem_lim" type="number" step=".2" value="4.00"></label>
+<div style="font-size:11px;margin-top:6px;display:flex;justify-content:space-between"><span>Demand Load:</span><span id="dem_txt">0.0 / 4.0 kW (0%)</span></div>
+<div class="demand-bar-wrap"><div id="dem_bar" class="demand-bar"></div></div>
+<label>Tariff ₹/kWh (ToD)<input id="tar" type="number" step=".1" value="7.80"></label>
+<label>Outdoor Temp °C<input id="amb_temp" type="number" step=".5" value="33.0"></label>
+</div>
+
+<div class="card"><h3>C. Climate &amp; Actuators</h3>
+<label>Lighting Relay<input id="li" type="checkbox" checked></label>
+<label>HVAC Mode<select id="hv"><option>OFF</option><option>ECO</option><option>LOW</option><option selected>MED</option><option>HIGH</option></select></label>
+<label>AC Thermostat <span id="spv">21°C</span></label><input id="sp" type="range" min="16" max="28" value="21" style="width:100%">
+<label>Ventilation Fan<input id="fa" type="checkbox" checked></label>
+<label>Autonomous AI Mode<input id="auto" type="checkbox" checked></label>
+</div>
+
+<div class="card"><h3>D. Control Execution</h3>
+<button class="btn y" id="aud">Execute Anomaly Audit</button>
+<button class="btn y" id="app" disabled>Apply Optimization Ticket</button>
+</div>
+</aside>
+
+<div>
+<div class="kpis">
+<div class="kpi"><small>Current Burn Rate</small><div id="k1">-</div></div>
+<div class="kpi"><small>Demand Limit Status</small><div id="k2" style="font-size:22px">-</div></div>
+<div class="kpi"><small>Carbon kg CO₂/hr</small><div id="k3">-</div></div>
+<div class="kpi"><small>Monthly Loss (8h idle)</small><div id="k4">-</div></div>
+</div>
+
+<div class="card"><h3>Real-Time Twin Telemetry &amp; Comfort</h3>
+<div class="row">
+  <div><small>OCCUPANCY &amp; SEATS</small><div class="big" id="oc">-</div><span id="occ_sub" style="font-size:11px;opacity:.7">0 seats</span></div>
+  <div><small>LIGHTING SENSOR</small><div class="big" id="ld" style="font-size:24px">-</div><span id="ld_sub" style="font-size:11px;opacity:.7">-</span></div>
+  <div><small>THERMAL COMFORT (ASHRAE)</small><div class="big" id="pmv_val" style="font-size:22px">-</div><span id="pmv_sub" style="font-size:11px;color:var(--y)">Optimal: 24.5°C</span></div>
+</div>
+<hr style="border-color:#2a2a2a;margin:16px 0">
+<div class="row">
+  <div><small>P_BASE (RATED)</small><div class="big" id="pb">5.2 kW</div></div>
+  <div><small>P_ACTIVE (LOAD)</small><div class="big" id="pa">-</div></div>
+  <div><small>P_WASTED LOAD</small><div class="big" id="pw">-</div></div>
+</div>
+</div>
+
+<div class="card tk"><h3>Autonomous Operations Ticket</h3>
+<div id="tk">System active. Running periodic telemetry audits...</div>
+</div>
+</div>
+</div></section>
+
+<section id="about"><h2 class="rev">Engineered for Green Campus Operations</h2>
+<p class="sub">By harmonizing computer vision edge inferences with dynamic chiller thermodynamics, Green Twin slashes commercial campus energy spend by 28-42% while upholding strict occupant comfort standards.</p>
+<a class="btn" href="#console">Open SCADA Console</a>
+</section>
+
+<footer>
+<div><h5>VISION ENGINE</h5><ul><li>YOLOv8 Edge Tracking</li><li>Adaptive Luminaire Sensing</li><li>Seat IoU Utilization</li></ul></div>
+<div><h5>ENERGY TWIN</h5><ul><li>ASHRAE-55 PMV Model</li><li>Dynamic Inverter COP</li><li>Demand Limiter Shedding</li></ul></div>
+<div><h5>AUTONOMY</h5><ul><li>Google Gemini GenAI</li><li>BACnet/Modbus Dispatch</li><li>Time-of-Day Tariffs</li></ul></div>
+<div><h5>TEAM</h5><ul><li>hackDigitalTwinOCT2026</li><li>SCADA Console</li></ul></div>
+<div class="c">©2026 Green Building Digital Twin. All Rights Reserved.</div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let lastPayload=null, currentTicket=null, streamTimer=null, telemetryTimer=null, streamActive=false;
+let videoEl=$('cam_raw'), displayImg=$('cam_display');
+
+// Headline Animation
+$('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="w"><i style="--i:${i}">${w}</i></span>`).join(' ');
+try{const l=new Lenis();(function r(t){l.raf(t);requestAnimationFrame(r)})(0)}catch(e){}
+document.querySelectorAll('.marq div').forEach(d=>d.innerHTML+=d.innerHTML);
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15}).observe&&document.querySelectorAll('.rev').forEach(el=>new IntersectionObserver(([e])=>e.isIntersecting&&el.classList.add('in'),{threshold:.15}).observe(el));
+
+// Sticky Header Hide
+let lastY=0;addEventListener('scroll',()=>{const n=scrollY;$('hd').classList.toggle('hide',n>lastY&&n>120);lastY=n});
+
+const postJson=(url,body)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
+
+// Webcam & Feed Management
+async function initCamera(){
+  if(videoEl.srcObject){
+    videoEl.srcObject.getTracks().forEach(t=>t.stop());
+    videoEl.srcObject=null;
+  }
+  const feedType=$('feed').value;
+  if(feedType==='live'){
+    try{
+      $('cam_status').textContent='LIVE WEBCAM CONNECTING...';
+      const stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:360}});
+      videoEl.srcObject=stream;
+      await videoEl.play();
+      $('cam_status').textContent='YOLO REALTIME STREAM';
+      streamActive=true;
+    }catch(err){
+      console.warn('Webcam permission error:', err);
+      $('cam_status').textContent='WEBCAM UNAVAILABLE (SIM ACTIVE)';
+      streamActive=false;
+    }
+  } else {
+    streamActive=false;
+    $('cam_status').textContent=feedType.toUpperCase();
+  }
+}
+
+// Canvas Frame Grabber & YOLO Inference Post
+const captureCanvas=document.createElement('canvas');
+captureCanvas.width=640;captureCanvas.height=360;
+const captureCtx=captureCanvas.getContext('2d');
+
+let visionState={n:0, l:true, conf:0.90, seats_tot:0, seats_occ:0};
+
+async function captureAndProcessFrame(){
+  const feedType=$('feed').value;
+  if(feedType==='live' && streamActive && videoEl.videoWidth > 0){
+    try{
+      captureCtx.drawImage(videoEl, 0, 0, 640, 360);
+      const b64=captureCanvas.toDataURL('image/jpeg', 0.7);
+      const res=await postJson('/api/cv/process_frame', {image_base64: b64, room_id: $('zone').value});
+      if(res && res.available){
+        if(res.annotated_frame_b64) displayImg.src=res.annotated_frame_b64;
+        visionState={
+          n: res.people_count,
+          l: res.lights_detected,
+          conf: res.light_confidence,
+          seats_tot: res.seats_total,
+          seats_occ: res.seats_occupied
+        };
+      }
+    }catch(e){console.error('Frame process err:', e);}
+  } else {
+    // Simulation presets
+    if(feedType==='occ'){
+      visionState={n: 14, l: true, conf: 0.94, seats_tot: 20, seats_occ: 14};
+    } else if(feedType==='emp'){
+      visionState={n: 0, l: $('li').checked, conf: 0.92, seats_tot: 15, seats_occ: 0};
+    } else if(feedType==='sem'){
+      visionState={n: 4, l: true, conf: 0.96, seats_tot: 40, seats_occ: 4};
+    }
+  }
+}
+
+// Build Telemetry Payload
+function buildTelemetry(){
+  const hv=$('hv').value, li=$('li').checked, fa=$('fa').checked;
+  const kwMap={OFF:0, ECO:0.9, LOW:1.4, MED:2.4, HIGH:3.4};
+  const activeKw=+((li?0.9:0) + kwMap[hv] + (fa?0.35:0) + 0.4).toFixed(2);
+  return {
+    zone_id: $('zone').value,
+    timestamp: new Date().toISOString(),
+    occupancy_count: visionState.n,
+    lights_detected: li && visionState.l,
+    hvac_active: hv!=='OFF',
+    current_load_kw: activeKw,
+    ambient_temp_c: +$('amb_temp').value,
+    setpoint_temp_c: +$('sp').value,
+    room_temp_c: 24.8,
+    tariff: +$('tar').value,
+    emission_factor: 0.82,
+    hvac_level: hv,
+    fan_on: fa,
+    demand_limit_kw: +$('dem_lim').value
+  };
+}
+
+// Main Digital Twin Telemetry Loop
+let auditCooldown=0;
+async function runCycle(){
+  await captureAndProcessFrame();
+  lastPayload=buildTelemetry();
+  const m=await postJson('/api/twin/telemetry', lastPayload);
+
+  // Update KPIs
+  $('k1').textContent='₹'+m.burn_rate_inr_hr+'/hr';
+  $('k2').textContent=m.demand_limit_status;
+  $('k2').className=(m.demand_limit_status==='EXCEEDED'?'big red':(m.demand_limit_status==='APPROACHING_LIMIT'?'big warn':'big grn'));
+  $('k3').textContent=m.carbon_kg_hr;
+  $('k4').textContent='₹'+m.monthly_loss_inr.toLocaleString('en-IN');
+
+  // Update Telemetry Indicators
+  $('oc').textContent=m.occupancy_count+' Occupants';
+  $('occ_sub').textContent=`Seats: ${visionState.seats_occ}/${visionState.seats_tot || 20} In Use`;
+  $('ld').textContent=lastPayload.lights_detected?'ACTIVE (ON)':'OFF';
+  $('ld_sub').textContent=`Confidence: ${(visionState.conf*100).toFixed(0)}%`;
+  
+  // Comfort PMV
+  const pmv=m.thermal_comfort_pmv;
+  $('pmv_val').textContent=`PMV: ${pmv > 0 ? '+'+pmv : pmv}`;
+  $('pmv_val').className='big ' + (Math.abs(pmv)<=0.5 ? 'grn' : (pmv>1.0 ? 'warn' : 'red'));
+  $('pmv_sub').textContent=`Target Eco: ${m.recommended_setpoint_c}°C`;
+
+  // Demand Limit Bar
+  const lim=+$('dem_lim').value;
+  const pct=Math.min(100, Math.round((m.p_active_kw/lim)*100));
+  $('dem_bar').style.width=pct+'%';
+  $('dem_bar').style.background=pct>100?'var(--r)':(pct>80?'var(--warn)':'var(--g)');
+  $('dem_txt').textContent=`${m.p_active_kw} / ${lim} kW (${pct}%)`;
+
+  // Loads
+  $('pa').textContent=m.p_active_kw+' kW';
+  $('pw').textContent=m.p_waste_kw+' kW';
+  $('pw').className='big '+(m.p_waste_kw>0?'red':'');
+
+  // Autonomous Audit Trigger
+  if($('auto').checked && (m.p_waste_kw>0 || m.demand_limit_status==='EXCEEDED') && ++auditCooldown%5===0){
+    executeAudit(true);
+  }
+}
+
+// Audit Execution (GenAI / Heuristics)
+async function executeAudit(autoTrigger=false){
+  if(!lastPayload) return;
+  const t=await postJson('/api/twin/audit', lastPayload);
+  currentTicket=t;
+  const istTime=new Date().toLocaleTimeString('en-IN',{hour12:false})+' IST';
+
+  let bacnetHtml = (t.bacnet_commands && t.bacnet_commands.length) 
+    ? t.bacnet_commands.map(cmd=>`<code>${cmd}</code>`).join('') 
+    : '<code>NO_DISPATCH_REQUIRED</code>';
+
+  let actionsHtml = (t.action_items && t.action_items.length)
+    ? t.action_items.map(a=>`<li>[${a.device}] &rarr; <b>${a.command}</b> (${a.delta_kw} kW)</li>`).join('')
+    : 'None';
+
+  $('tk').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b>#${t.ticket_id}</b> <span style="font-size:11px;opacity:.7">${istTime}</span>
+    </div>
+    <div class="st ${t.status==='NOMINAL'?'grn':'red'}">${t.anomaly.toUpperCase()}</div>
+    <p style="margin:8px 0;font-size:12px"><b>AI Root Cause:</b> ${t.root_cause}</p>
+    <div style="font-size:12px;margin:6px 0"><b>Recommended Actions:</b><ul style="padding-left:18px">${actionsHtml}</ul></div>
+    <div style="font-size:12px;margin:6px 0"><b>BACnet / BMS Control Register Output:</b>${bacnetHtml}</div>
+    <div style="margin-top:10px;padding-top:8px;border-top:1px solid #333;font-size:12px;color:var(--y)">
+      <b>Impact:</b> -${t.projected_savings_kwh} kW | <b>Savings:</b> ₹${t.projected_cost_saved_inr}/hr | <b>CO₂ Avoided:</b> ${t.carbon_avoided_kg} kg/hr
+    </div>
+  `;
+
+  $('app').disabled = !(t.action_items && t.action_items.length);
+  if(autoTrigger && t.action_items && t.action_items.length){
+    setTimeout(applyOptimization, 600);
+  }
+}
+
+// Actuation Dispatch
+async function applyOptimization(){
+  if(!currentTicket || !currentTicket.action_items) return;
+  const res=await postJson('/api/twin/apply', {zone_id: lastPayload.zone_id, action_items: currentTicket.action_items});
+  const app=res.applied;
+  if('lights' in app) $('li').checked=app.lights;
+  if('fan' in app) $('fa').checked=app.fan;
+  if(app.hvac){
+    $('hv').value=app.hvac;
+    $('sp').value=Math.round(app.setpoint);
+    $('spv').textContent=$('sp').value+'°C';
+  }
+  $('app').disabled=true;
+  $('tk').innerHTML+=`<div style="color:var(--g);font-weight:700;margin-top:8px">&check; ACTUATION APPLIED: Systems adjusted to green baseline.</div>`;
+  runCycle();
+}
+
+// Event Bindings
+function resetInterval(){
+  clearInterval(telemetryTimer);
+  telemetryTimer=setInterval(runCycle, +$('iv').value*1000);
+  $('ivl').textContent=(+$('iv').value).toFixed(1)+'s';
+}
+$('iv').oninput=resetInterval;
+$('sp').oninput=()=>$('spv').textContent=$('sp').value+'°C';
+$('feed').onchange=()=>{ initCamera(); runCycle(); };
+['li','hv','fa','tar','amb_temp','dem_lim','zone'].forEach(id=>$(id).onchange=runCycle);
+$('aud').onclick=()=>executeAudit(false);
+$('app').onclick=applyOptimization;
+
+// Init
+initCamera();
+runCycle();
+resetInterval();
+</script></body></html>

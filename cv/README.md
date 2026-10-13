@@ -1,4 +1,4 @@
-# Room CV Module 
+# Room CV Module (Digital Twin)
 
 Computer vision module that detects people, seats and room objects (fans, windows, lights, doors, etc.) from a room image, video or webcam using **YOLO-World** (built on PyTorch). It outputs a JSON file that is passed to the Digital Twin module.
 
@@ -58,6 +58,9 @@ python room_detector.py --source room.jpg --room
 | `--room-id` | Room identifier included in the output | `room_01` |
 | `--out` | Output JSON file name | `cv_output.json` |
 | `--conf` | Confidence threshold (lower finds more, less accurate) | `0.25` |
+| `--fan-light-conf` | Lower threshold used only for fans and lights (small, high up, blurred) | `0.12` |
+| `--imgsz` | Inference size. Bigger helps small fans/lights, slower | `960` |
+| `--estimate-fan-state` | Experimental: guess fan on/off from blade blur (tune `--fan-blur-threshold`) | off |
 | `--seats-total` | Fixed number of seats in the room (overrides what the camera sees) | auto |
 | `--interval` | Seconds between updates for webcam/video | `2.0` |
 | `--log` | Also append every update to `cv_output.jsonl` (history) | off |
@@ -108,10 +111,12 @@ Saved to `cv_output.json`:
 | `person` | `present` |
 | `chair` / `sofa` / `bench` | `occupied`, `vacant` |
 | `light` | `on`, `off` (estimated from brightness) |
+| `ceiling_fan` / `table_fan` | `unknown` (or `on`/`off` with `--estimate-fan-state`) |
 | everything else | `unknown` |
 
 ## Limitations
 
+- If `people_count` is bigger than `seats_total`, chairs are hidden; pass `--seats-total`.
 - A single frame cannot show whether a fan is running or a window is open, so those have `state: "unknown"`.
 - `x`, `y` are image coordinates, not real room coordinates. The digital twin needs to map them to its own room layout.
 - Detection accuracy depends on lighting and camera angle. Lower `--conf` (for example `0.2`) if windows or fans are missed.

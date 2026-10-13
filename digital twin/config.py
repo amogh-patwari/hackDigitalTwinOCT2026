@@ -52,3 +52,7 @@ ROOM_TYPES = [
     "unspecified", "classroom", "lab", "seminar hall", "office",
     "staff room", "library", "corridor", "washroom", "other",
 ]
+
+# Fans and lights are small and often detected with low confidence, so they are kept
+# down to this confidence even when the sidebar slider is higher.
+CATEGORY_MIN_CONF = {"fan": 0.2, "light": 0.2}

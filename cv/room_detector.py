@@ -19,9 +19,9 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 # Preset list for --room (includes things the normal COCO model cannot detect)
 ROOM_CLASSES = [
-    "person", "ceiling fan", "table fan", "window", "door", "curtain",
+    "person", "ceiling fan", "ceiling fan with blades", "table fan", "window", "door", "curtain",
     "chair", "table", "sofa", "bed", "tv", "laptop", "air conditioner",
-    "light", "bookshelf", "plant", "clock", "bottle",
+    "ceiling light", "led tube light", "bookshelf", "plant", "clock", "bottle",
 ]
 PERSON_COLOR = (0, 0, 255)   # red  (BGR)
 OBJECT_COLOR = (0, 200, 0)   # green (BGR)
