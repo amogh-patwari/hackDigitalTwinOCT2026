@@ -1,0 +1,13 @@
+{
+  "room_id": "R101",
+  "timestamp": "2026-10-11T16:14:02+05:30",
+  "people_count": 1,
+  "seats_total": 2,
+  "seats_occupied": 1,
+  "objects": [
+    {"type": "person", "x": 0.234, "y": 0.646, "confidence": 0.91, "state": "present"},
+    {"type": "chair", "x": 0.234, "y": 0.76, "confidence": 0.8, "state": "occupied"},
+    {"type": "ceiling_fan", "x": 0.508, "y": 0.042, "confidence": 0.55, "state": "unknown"},
+    {"type": "light", "x": 0.3, "y": 0.05, "confidence": 0.4, "state": "on"}
+  ]
+}

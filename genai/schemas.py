@@ -6,7 +6,7 @@ class TwinOutput(BaseModel):
     """Output of the Digital Twin (this is our INPUT)."""
     room_id: str
     timestamp: str
-    utilisation_pct: float
+    utilisation_pct: Optional[float] = None
     energy_kwh_est: float
     cost_inr_est: float
     co2_kg_est: float

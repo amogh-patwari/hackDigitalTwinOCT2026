@@ -1,0 +1,79 @@
+{
+  "room_id": "R101",
+  "timestamp": "2026-10-13T16:53:50+05:30",
+  "people_count": 0,
+  "seats_total": 0,
+  "seats_occupied": 0,
+  "objects": [
+    {
+      "type": "tv",
+      "x": 0.473,
+      "y": 0.837,
+      "confidence": 0.92,
+      "state": "unknown"
+    },
+    {
+      "type": "ceiling_fan",
+      "x": 0.193,
+      "y": 0.18,
+      "confidence": 0.85,
+      "state": "unknown"
+    },
+    {
+      "type": "ceiling_fan",
+      "x": 0.479,
+      "y": 0.598,
+      "confidence": 0.83,
+      "state": "unknown"
+    },
+    {
+      "type": "ceiling_fan",
+      "x": 0.478,
+      "y": 0.687,
+      "confidence": 0.49,
+      "state": "unknown"
+    },
+    {
+      "type": "table_fan",
+      "x": 0.203,
+      "y": 0.133,
+      "confidence": 0.48,
+      "state": "unknown"
+    },
+    {
+      "type": "table_fan",
+      "x": 0.46,
+      "y": 0.598,
+      "confidence": 0.4,
+      "state": "unknown"
+    },
+    {
+      "type": "ceiling_fan",
+      "x": 0.258,
+      "y": 0.258,
+      "confidence": 0.35,
+      "state": "unknown"
+    },
+    {
+      "type": "table_fan",
+      "x": 0.996,
+      "y": 0.461,
+      "confidence": 0.13,
+      "state": "unknown"
+    },
+    {
+      "type": "ceiling_fan",
+      "x": 0.478,
+      "y": 0.666,
+      "confidence": 0.13,
+      "state": "unknown"
+    },
+    {
+      "type": "ceiling_fan",
+      "x": 0.478,
+      "y": 0.71,
+      "confidence": 0.12,
+      "state": "unknown"
+    }
+  ]
+}
