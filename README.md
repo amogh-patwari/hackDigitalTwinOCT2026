@@ -1,159 +1,210 @@
-Set-Content -Path "README.md" -Value @'
-# 🏢 Green Building Digital Twin & AI Energy Optimizer
+# ⚡ Green Building Digital Twin & Autonomous SCADA Optimizer
 
-[![Python Version](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit UI](https://img.shields.io/badge/Streamlit-1.32+-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![FastAPI Framework](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![YOLOv8 Vision](https://img.shields.io/badge/YOLOv8-Ultralytics-00FFFF?logo=yolo&logoColor=black)](https://docs.ultralytics.com/)
-[![Gemini LLM](https://img.shields.io/badge/Google-Gemini%202.5%20Flash-8E75B2?logo=google&logoColor=white)](https://ai.google.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit%201.50+-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![YOLOv8](https://img.shields.io/badge/Vision-Ultralytics%20YOLOv8-00FFFF?logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)
+[![PyTorch](https://img.shields.io/badge/ML-PyTorch%202.6+-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Plotly](https://img.shields.io/badge/3D%20Twin-Plotly%203D-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
+[![GenAI](https://img.shields.io/badge/AI%20Advisory-Gemini%203.8%20Flash-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
+[![Standards](https://img.shields.io/badge/Compliance-ASHRAE%2055%20%7C%20BACnet-10B981)](#)
 
-An intelligent building energy management platform combining **real-time Computer Vision occupancy tracking**, **physics-informed thermodynamic simulation**, and **LLM-driven energy optimization recommendations**.
+A unified, closed-loop building intelligence platform that executes an end-to-end data pipeline under a **single unified Streamlit application**:
+
+$$\mathbf{Computer\ Vision\ (Detection)} \;\longrightarrow\; \mathbf{3D\ Digital\ Twin\ (Physics\ \&\ Telemetry)} \;\longrightarrow\; \mathbf{GenAI\ (SCADA\ Optimization)}$$
 
 ---
 
 ## 📌 Table of Contents
-1. [Overview & Key Features](#-overview--key-features)
-2. [System Architecture](#-system-architecture)
-3. [End-to-End Pipeline & Data Flow](#-end-to-end-pipeline--data-flow)
-4. [Repository File Tree](#-repository-file-tree)
-5. [Prerequisites](#-prerequisites)
-6. [Installation & Setup](#-installation--setup)
-7. [Environment Configuration](#-environment-configuration)
-8. [Running the Application](#-running-the-application)
-9. [Subsystem Deep Dive](#-subsystem-deep-dive)
-10. [REST API Specification](#-rest-api-specification)
-11. [Troubleshooting & FAQs](#-troubleshooting--faqs)
+1. [System Architecture](#-system-architecture)
+2. [Quick Start & Launch](#-quick-start--launch)
+3. [Dashboard Features & Pipeline Breakdown](#-dashboard-features--pipeline-breakdown)
+   - [Tab 1: Live CV Occupancy & Ingestion](#tab-1-live-cv-occupancy--room-ingestion)
+   - [Tab 2: 3D Digital Twin & Energy Simulation](#tab-2-3d-digital-twin--energy-simulation)
+   - [Tab 3: GenAI Advisory & SCADA Optimization](#tab-3-genai-advisory--scada-optimization)
+   - [Tab 4: Telemetry History & Export](#tab-4-telemetry-history--data-export)
+4. [Refactoring & Architectural Fixes](#-refactoring--architectural-fixes)
+5. [Project Structure](#-project-structure)
+6. [Configuration & Environment Variables](#-configuration--environment-variables)
+7. [Unit Testing & Verification](#-unit-testing--verification)
 
 ---
 
-## 🌟 Overview & Key Features
+## 🏗️ System Architecture
 
-Modern building automation systems typically run on rigid, static time-of-day timers that heat, cool, and illuminate unoccupied spaces. This platform replaces blind scheduling with an end-to-end feedback loop:
-
-* **Real-Time Occupancy Analytics:** Computer vision detects real-time human presence and chair utilization without requiring invasive IoT wearables.
-* **Physics-Informed Digital Twin:** Models building thermodynamics in real time, calculating envelope conductive gains, solar load, and metabolic heat dissipation ($q_{occ} = N \times 100\text{ W}$).
-* **3D Interactive Telemetry:** Renders real-time spatial heatmaps, HVAC vent vectors, and room occupancy states using Plotly.
-* **Autonomous LLM Advisory:** Translates instantaneous sensor telemetry into optimal HVAC thermostat setpoints, variable fan speeds, and LED dimming profiles via Gemini 2.5 Flash.
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                                 1. VISION INGESTION LAYER                              │
+│   • Multi-Source: Live Webcam | Image Upload | Benchmark Sample | Calibration Sliders  │
+│   • Ultralytics YOLOv8 Inference: Occupants, Seats/Chairs, Displays, Appliances        │
+│   • Spatial IoU Person-to-Seat Matching: Real-Time Seat Utilization %                  │
+│   • Adaptive Scene Luminosity Sensing: Luminaire Ambient Contrast (ON / OFF)           │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Direct In-Memory Function / st.session_state
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                        2. 3D DIGITAL TWIN & SIMULATION ENGINE                          │
+│   • Interactive 3D Spatial Geometry: Plotly 3D Room Coordinates (X, Y, Z meters)       │
+│   • 2D Architectural Layout View: Floor plan with device status overlays               │
+│   • Thermodynamic Energy Modeling: Rated Wattage, Inverter Compressor Dynamic COP      │
+│   • ASHRAE-55 PMV Thermal Comfort Index: Neutral Target Band [-0.5, +0.5]              │
+│   • Peak Demand Limiter: Threshold monitoring & load-shedding alerts                   │
+│   • Interactive What-If Simulator: Immediate kWh, ₹ INR, and CO2 reduction scenarios   │
+└───────────────────────────────────────────┬────────────────────────────────────────────┘
+                                            │ Normalized TwinOutput State Payload
+                                            ▼
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                         3. GENAI ADVISORY & SCADA AUTOMATION                           │
+│   • In-Memory Execution: Google Gemini 3.8 Flash via OpenAI SDK (or HTTP Fallback)     │
+│   • Facility Executive Summary: High-level sustainability insights                     │
+│   • Actionable Recommendations: Quantified kWh and ₹ INR savings per intervention      │
+│   • Interactive Facility Q&A: Natural language building audit & troubleshooting        │
+│   • Industrial SCADA Dispatch: Synthesized BACnet / Modbus protocol instructions       │
+└────────────────────────────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## 🏛 System Architecture
+## 🚀 Quick Start & Launch
 
-```mermaid
-flowchart TD
-    subgraph CV["1. Computer Vision Layer (cv/)"]
-        CAM["Camera Stream / Local Images"] --> YOLO["YOLOv8 Nano Inference Engine"]
-        YOLO --> COUNT["Occupant & Seating Counter"]
-        COUNT --> JSON_BUS[("cv_output.json")]
-    end
+### Prerequisites
+- Python 3.10 – 3.14
+- Recommended packages: `streamlit`, `ultralytics`, `torch`, `opencv-python`, `plotly`, `pandas`, `openai`, `pydantic`, `python-dotenv`
 
-    subgraph Twin["2. Digital Twin & Physics Simulation (digital twin/)"]
-        JSON_BUS --> ENGINE["Physics Simulation Engine"]
-        EXT_ENV["Ambient Weather & Solar Radiation"] --> ENGINE
-        CONFIG["HVAC & Building Baselines"] --> ENGINE
-        ENGINE --> METRICS["Energy & Power Metrics (kW / kWh)"]
-        METRICS --> PLOT3D["Plotly 3D Digital Twin Visualizer"]
-        METRICS --> UI["Streamlit Dashboard UI (app.py)"]
-    end
+### Option 1: Single Terminal Command (Recommended)
+From the repository root:
 
-    subgraph GenAI["3. Generative AI Advisory Layer (genai/)"]
-        UI --> FASTAPI["FastAPI Inference Server (main.py)"]
-        FASTAPI --> SCHEMAS["Pydantic Input/Output Schemas"]
-        SCHEMAS --> PROMPT["Contextual System Prompt Engine"]
-        PROMPT --> GEMINI["Google Gemini 2.5 Flash"]
-        GEMINI --> FASTAPI
-        FASTAPI --> UI
-    end
+```powershell
+streamlit run "digital twin/app.py"
+```
 
-    UI -.-> CONFIG
-🔄 End-to-End Pipeline & Data FlowCode snippetsequenceDiagram
-    actor FacilityMgr as Facility Engineer
-    participant CV as CV Pipeline (cv_to_twin.py)
-    participant Bus as Shared Bus (cv_output.json)
-    participant Twin as Streamlit UI (app.py)
-    participant Engine as Physics Simulator (engine.py)
-    participant GenAI as GenAI Service (genai/main.py)
+The unified dashboard will immediately open in your browser at:
+$$\text{http://localhost:8501}$$
 
-    CV->>CV: Ingest frame & run YOLOv8 object detection
-    CV->>Bus: Write detected counts (people, seats)
-    Twin->>Bus: Poll live occupancy update
-    Twin->>Engine: Run thermal load computation
-    Engine-->>Twin: Return total load (kW) and baseline cost
-    Twin->>Twin: Re-render 3D spatial twin and telemetry cards
-    FacilityMgr->>Twin: Click Generate AI Optimization Plan
-    Twin->>GenAI: POST /analyze (telemetry payload)
-    GenAI->>GenAI: Build prompt with efficiency baselines
-    GenAI-->>Twin: Return structured advisory
-    Twin-->>FacilityMgr: Render recommendations & control toggles
-📂 Repository File TreePlaintexthackDigitalTwinOCT2026/
-├── cv/
-│   ├── cv_to_twin.py            # Active CV daemon streaming detection counts
-│   ├── room_detector.py         # Ultralytics inference & bounding box tracker
-│   ├── room.jpeg                # Default verification and testing frame
-│   ├── sample_output.json       # Telemetry reference schema
-│   └── requirements.txt         # ultralytics>=8.1, opencv-python
+### Option 2: 1-Click Launchers (Windows)
+* Double-click **`run_demo.bat`**  
+* Or run in PowerShell: **`./run_demo.ps1`**
+
+---
+
+## 🖥️ Dashboard Features & Pipeline Breakdown
+
+### Tab 1: Live CV Occupancy & Room Ingestion
+* **Multi-Modal Input**:
+  * 📸 **Live Webcam**: Real-time camera feed capture (`st.camera_input`).
+  * 📁 **Upload Image File**: Supports `.jpg`, `.jpeg`, `.png`, and `.webp`.
+  * 🖼️ **Sample Room Photo**: Pre-packaged benchmark room image (`cv/room.jpeg`).
+  * 🧪 **Benchmark Test Cases**: Built-in test scenarios from `test_all_cases.json` (e.g. Empty Room Lights ON, Busy Classroom, Low Occupancy AC Over-cooling).
+  * 🎛️ **Mock / Calibration Sliders**: Hardware-independent fallback mode to calibrate occupants, seats, lights, AC, and fans manually.
+* **YOLOv8 Detection**:
+  * Detects persons, chairs/desks, displays/laptops, and lighting fixtures.
+  * Spatial **IoU (Intersection-over-Union)** mapping determines true seat occupancy.
+  * Overlays a high-contrast HUD telemetry banner directly onto the annotated image frame.
+
+### Tab 2: 3D Digital Twin & Energy Simulation
+* **Spatial Perspectives**:
+  * 🌐 **Interactive 3D Digital Twin**: Rendered in Plotly 3D with 360° orbit, zoom, and pan controls. Accurately plots occupants at floor level ($z = 0.85\text{m}$), desks & seating ($z = 0.45\text{m}$), and luminaires/fans at ceiling level ($z = 2.9\text{m}$).
+  * 📐 **2D Architectural Floor Plan**: High-contrast top-down floor layout with category markers.
+* **Building Physics & Energy KPIs**:
+  * Real-time metrics: Active Power (W/kW), Energy Draw (kWh), Running Cost (₹ INR), Carbon Footprint ($kg\text{ CO}_2$), and Wasted Power.
+  * **ASHRAE-55 PMV Comfort Index**: Predicted Mean Vote thermal comfort evaluation (Optimal, Over-Cooled, Warm).
+  * **Dynamic Inverter COP**: Realistic temperature-dependent compressor efficiency curve.
+  * **Peak Demand Limiter**: Visual ceiling monitor (`NOMINAL`, `APPROACHING_LIMIT`, `EXCEEDED`).
+* **Interactive What-If Scenario Simulator**:
+  * Toggle phantom load cutoffs, adjust thermostats to 24.5 °C (ASHRAE Eco Setpoint), and simulate daylight harvesting dimming.
+  * Live before-and-after bar charts calculate instant hourly and monthly financial savings (₹ INR).
+
+### Tab 3: GenAI Advisory & SCADA Optimization
+* **Autonomous LLM Sustainability Analyst**:
+  * Ingests the Digital Twin output state and generates an executive sustainability summary for facility managers.
+  * Provides prioritized, quantified energy intervention cards with expected % savings, kWh saved, and ₹ INR saved.
+* **Interactive Facility Q&A Assistant**:
+  * Ask natural language questions or use one-click prompt chips (*"Over-cooling Audit"*, *"Peak Demand Mitigation"*).
+* **SCADA / BACnet Command Dispatcher**:
+  * Automatically synthesizes machine-executable BACnet instructions (e.g., `WRITE ROOM_101:TEMP_SETPOINT_C = 24.5`, `WRITE ROOM_101:LIGHTING_RELAY = 0`).
+  * Interactive dispatch button logs timestamped execution confirmations to a simulated PLC controller log.
+
+### Tab 4: Telemetry History & Data Export
+* **Historical Audit Trail**: Logs every session reading with accumulated energy and financial savings over time.
+* **Data Export**: 1-click JSON download buttons for both current room state (`twin_ROOM_101.json`) and historical telemetry (`twin_history.json`).
+
+---
+
+## 🛠️ Refactoring & Architectural Fixes
+
+| Problem in Original Codebase | Solution Implemented |
+| :--- | :--- |
+| **Decoupled File-Path Bugs** (`cv_output.json` written/read across mismatched working directories) | Replaced file coupling with direct in-memory Python calls and shared `st.session_state` pipelines (`cv_reading` $\rightarrow$ `twin_result` $\rightarrow$ `genai_result`). |
+| **Fragmented Server Architecture** (Required separate FastAPI server process for GenAI) | Embedded `analyze_room` directly into Streamlit via in-memory function calls reading `.env`. Added a fallback toggle to HTTP mode (`http://127.0.0.1:8000`). |
+| **Python 3.14 & PyTorch Serialization Warnings** (`FutureWarning`, `weights_only=False`) | Filtered serialization warnings and wrapped Ultralytics/PyTorch inference in safe `try-except` blocks. |
+| **Hardware Dependency & Model Missing Crashes** | Added automatic graceful fallback to simulated mock detector sliders if no GPU or YOLO weights are found. |
+| **Schema Incompatibility on Null Values** (`utilisation_pct: float` crashed on rooms without seats) | Updated `genai/schemas.py` to `Optional[float] = None` and made `_fallback` in `genai/genai_service.py` completely `None`-safe. |
+| **Theme Inconsistency in Dark / Light Mode** | Styled all UI components using CSS variables (`var(--secondary-background-color)`, `var(--text-color)`) and transparent Plotly canvases (`rgba(0,0,0,0)`). |
+
+---
+
+## 📂 Project Structure
+
+```
+hackDigitalTwinOCT2026/
 ├── digital twin/
-│   ├── app.py                   # Main Streamlit web application & control room
-│   ├── engine.py                # Thermal calculations and thermodynamic equations
-│   ├── visualizer_3d.py         # Plotly 3D spatial room model renderer
-│   ├── config.py                # Setpoints, comfort bands, and building properties
-│   ├── storage.py               # Local state management & JSON serialization
-│   ├── cv_output.json           # Shared IPC telemetry state file
-│   ├── yolov8n.pt               # YOLOv8 Nano lightweight pretrained model
-│   └── requirements.txt         # streamlit, plotly, pandas
+│   ├── app.py                  # ⭐ Unified Streamlit Application (Tabs 1, 2, 3, 4)
+│   ├── cv_module.py            # YOLO vision engine with PyTorch 3.14 safety wrappers
+│   ├── visualizer_3d.py        # 3D spatial twin and 2D architectural layout generator
+│   ├── engine.py               # Energy, ASHRAE-55 PMV comfort & SCADA telemetry engine
+│   ├── config.py               # Appliance wattages, room classifications, and tariffs
+│   ├── storage.py              # Persistence helpers for room settings and history
+│   ├── test_all_cases.json     # Benchmark scenario presets
+│   ├── yolov8n.pt              # Pre-bundled YOLO model weights (ready out-of-the-box)
+│   └── tests/
+│       └── test_engine.py      # Unit test suite (100% passing)
+├── cv/
+│   ├── room_detector.py        # Standalone CV detection utility
+│   ├── cv_to_twin.py           # Legacy CV adapter
+│   └── room.jpeg               # Sample room benchmark photo
 ├── genai/
-│   ├── main.py                  # FastAPI server exposing AI advisory endpoints
-│   ├── genai_service.py         # Prompt orchestration and response parsing
-│   ├── llm.py                   # OpenAI-compatible API client integration
-│   ├── schemas.py               # Pydantic request and response schemas
-│   ├── env                      # Environment variables template
-│   └── requirements.txt         # fastapi, uvicorn, openai, pydantic
-└── README.md                    # Project documentation
-⚡ PrerequisitesPython Version: Python 3.10 to 3.12 (Avoid Python 3.14+ due to upstream PyTorch compatibility).Hardware Acceleration (Optional): NVIDIA GPU with CUDA drivers enabled for faster YOLO inference.API Credentials: Google AI Studio Gemini API Key (or OpenAI API Key).📥 Installation & SetupClone the repository:Bashgit clone [https://github.com/iamcodinghere22/hackDigitalTwinOCT2026.git](https://github.com/iamcodinghere22/hackDigitalTwinOCT2026.git)
-cd hackDigitalTwinOCT2026
-Create and activate a virtual environment (Recommended):Bash# Windows (PowerShell)
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+│   ├── genai_service.py        # LLM sustainability analyst + rule-based SCADA fallback
+│   ├── schemas.py              # Pydantic schemas (None-safe TwinOutput & GenAIInput)
+│   ├── llm.py                  # OpenAI / Gemini API connector with dynamic .env loader
+│   ├── main.py                 # Optional standalone FastAPI backend
+│   └── .env                    # LLM configuration (Gemini 3.8 Flash credentials)
+├── .env                        # Root environment variables file
+├── run_demo.bat                # 1-Click Windows Batch launcher
+├── run_demo.ps1                # 1-Click PowerShell launcher
+├── README.md                   # Complete system documentation
+└── README_DEMO.md              # Demonstration walkthrough guide
+```
 
-# Linux / macOS
-python3 -m venv venv
-source venv/bin/activate
-Install dependencies across all subsystems:Bashpip install -r cv/requirements.txt
-pip install -r "digital twin/requirements.txt"
-pip install -r genai/requirements.txt
-🔐 Environment ConfigurationCreate a .env file inside the genai/ directory:Bash# Linux / macOS
-cp genai/env genai/.env
+---
 
-# Windows (PowerShell)
-Copy-Item "genai/env" "genai/.env"
-Edit genai/.env to include your model configurations:Code snippetLLM_PROVIDER=openai
+## ⚙️ Configuration & Environment Variables
+
+Create or edit `.env` in the project root:
+
+```env
+LLM_PROVIDER=openai
 LLM_API_KEY=your_gemini_or_openai_api_key_here
-LLM_MODEL=gemini-2.5-flash
-LLM_BASE_URL=[https://generativelanguage.googleapis.com/v1beta/openai/](https://generativelanguage.googleapis.com/v1beta/openai/)
-🚀 Running the ApplicationTo run the complete pipeline, open three separate terminal windows inside the repository root:Code snippetflowchart LR
-    T1["Terminal 1: GenAI Server<br/>python genai/main.py"]
-    T2["Terminal 2: Digital Twin UI<br/>streamlit run 'digital twin/app.py'"]
-    T3["Terminal 3: CV Loop<br/>python cv/cv_to_twin.py"]
+LLM_MODEL=gemini-3.8-flash
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+```
 
-    T1 -.->|Port 8000| T2
-    T3 -.->|cv_output.json| T2
-Terminal 1: Start the GenAI BackendBashpython genai/main.py
-Service Endpoint: http://127.0.0.1:8000Swagger Documentation: http://127.0.0.1:8000/docsTerminal 2: Launch the Digital Twin DashboardBashstreamlit run "digital twin/app.py"
-Web UI: http://localhost:8501Terminal 3: Run the CV Detection LoopBashpython cv/cv_to_twin.py
-Continuously performs inference on the camera feed or test image and updates digital twin/cv_output.json.🧠 Subsystem Deep Dive1. Computer Vision Layer (cv/)Detection Model: YOLOv8 Nano (yolov8n.pt) optimized for low-latency CPU and edge inference.Inference Pipeline: Detects people and furniture entities, calculating live space occupancy and density.Decoupled Telemetry: Outputs data via atomic writes to cv_output.json to prevent pipeline stalls if the frontend reloads.2. Physics & Digital Twin Simulator (digital twin/)Sensible Heat Equation:$$Q_{total} = Q_{envelope} + Q_{solar} + (N_{people} \times 100\text{ W}) + Q_{equipment}$$HVAC Energy Draw: Models compressor electrical consumption based on the thermal delta between ambient outdoor air and the thermostat setpoint.3D Space Mapping: Renders a 3D building visualization using Plotly with dynamic color mapping based on thermal and occupancy variations.3. Generative AI Advisory Engine (genai/)Reasoning Flow: Formulates optimization strategies considering human comfort limits (ASHRAE Standard 55).Predictive Control: Suggests gradual pre-cooling, variable-frequency fan adjustment, and zone-based lighting dimming.📡 REST API SpecificationAnalyze and Optimize ZonePOST /analyzeRequest PayloadJSON{
-  "room_id": "Executive-Hall-01",
-  "occupants": 3,
-  "ambient_temp": 31.5,
-  "current_setpoint": 20.0,
-  "current_power_kw": 7.4
-}
-Response PayloadJSON{
-  "status": "success",
-  "recommended_setpoint": 23.5,
-  "lighting_dim_pct": 25,
-  "estimated_hourly_savings_kwh": 1.85,
-  "reasoning": "Occupancy is low (3 people) relative to the zone volume. Increasing the cooling setpoint by 3.5°C reduces compressor workload while maintaining comfort within the ASHRAE band."
-}
-🛠 Troubleshooting & FAQsQ: Why does cv_to_twin.py say torch.jit.load is not supported in Python 3.14+?A: Python 3.14 contains experimental changes that conflict with recent PyTorch releases. Use Python 3.10, 3.11, or 3.12 in your virtual environment.Q: The Digital Twin shows 0 people even though the CV script is running.A: Check whether cv/room.jpeg contains visible human figures or whether your camera index is correct in cv/room_detector.py. You can verify by opening digital twin/cv_output.json and checking the "people" field.Q: The AI Optimization tab in Streamlit shows a Connection Error.A: Make sure Terminal 1 is running python genai/main.py and that port 8000 is open and accessible.📄 LicenseThis project is licensed under the MIT License.'@ -Encoding utf8
-Once that command finishes, `README.md` will exist in your current directory with all formatting a
+> **Note**: If `LLM_API_KEY` is not provided or rate limits are reached, the application automatically engages the **Physics-Informed SCADA Optimization Fallback**, keeping all recommendations and savings calculations fully functional without interruptions.
+
+---
+
+## 🧪 Unit Testing & Verification
+
+Run the test suite to verify calculation accuracy and schema integrity:
+
+```powershell
+python -m unittest "digital twin/tests/test_engine.py"
+```
+
+All 7 core tests validate:
+- Appliance label categorization mapping (`fan`, `ac`, `light`, `computer`, `screen`)
+- Telemetry input validation & empty room detection
+- Phantom energy consumption calculations
+- Measured energy vs. rated watt estimate overrides
+
+---
+
+## 👥 Credits & Hackathon Context
+Developed for **`hackDigitalTwinOCT2026`** as an autonomous, closed-loop green building facility optimization platform.
