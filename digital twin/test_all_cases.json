@@ -1,0 +1,362 @@
+[
+  {
+    "room_id": "T1-empty-lights-on",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 0,
+    "seats_total": 40,
+    "seats_occupied": 0,
+    "objects": [
+      {
+        "type": "light",
+        "x": 0.3,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "light",
+        "x": 0.7,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "fan",
+        "x": 0.5,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "ac",
+        "x": 0.9,
+        "y": 0.15,
+        "confidence": 0.9,
+        "state": "off"
+      }
+    ]
+  },
+  {
+    "room_id": "T2-busy-class",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 30,
+    "seats_total": 40,
+    "seats_occupied": 30,
+    "objects": [
+      {
+        "type": "Ceiling Light",
+        "x": 0.2,
+        "y": 0.2,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "ceiling light",
+        "x": 0.5,
+        "y": 0.2,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "Ceiling Light",
+        "x": 0.8,
+        "y": 0.2,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "light",
+        "x": 0.5,
+        "y": 0.6,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "fan",
+        "x": 0.3,
+        "y": 0.4,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "fan",
+        "x": 0.7,
+        "y": 0.4,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "Air Conditioner",
+        "x": 0.9,
+        "y": 0.1,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "person",
+        "x": 0.1,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "person",
+        "x": 0.18,
+        "y": 0.53,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "person",
+        "x": 0.26,
+        "y": 0.56,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "person",
+        "x": 0.33999999999999997,
+        "y": 0.59,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "person",
+        "x": 0.42000000000000004,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T3-low-util-ac-on",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 3,
+    "seats_total": 60,
+    "seats_occupied": 3,
+    "objects": [
+      {
+        "type": "ac",
+        "x": 0.9,
+        "y": 0.1,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "light",
+        "x": 0.5,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T4-over-capacity",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 50,
+    "seats_total": 40,
+    "seats_occupied": 45,
+    "objects": [
+      {
+        "type": "light",
+        "x": 0.3,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "light",
+        "x": 0.7,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T5-unknown-state",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 5,
+    "seats_total": 30,
+    "seats_occupied": 5,
+    "objects": [
+      {
+        "type": "fan",
+        "x": 0.5,
+        "y": 0.4,
+        "confidence": 0.85,
+        "state": "unknown"
+      },
+      {
+        "type": "projector",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T6-low-confidence",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 8,
+    "seats_total": 30,
+    "seats_occupied": 8,
+    "objects": [
+      {
+        "type": "fan",
+        "x": 0.4,
+        "y": 0.4,
+        "confidence": 0.2,
+        "state": "on"
+      },
+      {
+        "type": "light",
+        "x": 0.5,
+        "y": 0.2,
+        "confidence": 0.95,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T7-no-seat-data",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 12,
+    "seats_total": 0,
+    "seats_occupied": 0,
+    "objects": [
+      {
+        "type": "laptop",
+        "x": 0.4,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "tv",
+        "x": 0.6,
+        "y": 0.1,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T8-measured-meter",
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": 20,
+    "seats_total": 40,
+    "seats_occupied": 20,
+    "objects": [
+      {
+        "type": "light",
+        "x": 0.5,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ],
+    "measured_energy_kwh": 2.5
+  },
+  {
+    "room_id": "T9-bool-states-utc",
+    "timestamp": "2026-10-11T10:00:00Z",
+    "people_count": 2,
+    "seats_total": 20,
+    "seats_occupied": 2,
+    "objects": [
+      {
+        "type": "light",
+        "x": 0.3,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": true
+      },
+      {
+        "type": "fan",
+        "x": 0.6,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": false
+      },
+      {
+        "type": "person",
+        "x": 0.3,
+        "y": 0.7,
+        "confidence": 0.88,
+        "state": "on"
+      },
+      {
+        "type": "person",
+        "x": 0.5,
+        "y": 0.7,
+        "confidence": 0.91,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T10-trend",
+    "timestamp": "2026-10-11T09:00:00",
+    "people_count": 0,
+    "seats_total": 40,
+    "seats_occupied": 0,
+    "objects": [
+      {
+        "type": "light",
+        "x": 0.3,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "fan",
+        "x": 0.6,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "room_id": "T10-trend",
+    "timestamp": "2026-10-11T11:00:00",
+    "people_count": 25,
+    "seats_total": 40,
+    "seats_occupied": 25,
+    "objects": [
+      {
+        "type": "light",
+        "x": 0.3,
+        "y": 0.3,
+        "confidence": 0.9,
+        "state": "on"
+      },
+      {
+        "type": "fan",
+        "x": 0.6,
+        "y": 0.5,
+        "confidence": 0.9,
+        "state": "on"
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-10-11T10:00:00",
+    "people_count": -4,
+    "seats_total": 40,
+    "seats_occupied": 0,
+    "objects": []
+  },
+  {
+    "room_id": "T12-bad-timestamp",
+    "timestamp": "yesterday",
+    "people_count": 1,
+    "seats_total": 10,
+    "seats_occupied": 1,
+    "objects": []
+  }
+]

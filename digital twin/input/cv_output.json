@@ -1,0 +1,128 @@
+{
+  "room_id": "R101",
+  "timestamp": "2026-10-11T16:23:48+05:30",
+  "people_count": 11,
+  "seats_total": 3,
+  "seats_occupied": 3,
+  "objects": [
+    {
+      "type": "person",
+      "x": 0.128,
+      "y": 0.742,
+      "confidence": 0.9,
+      "state": "present"
+    },
+    {
+      "type": "person",
+      "x": 0.911,
+      "y": 0.755,
+      "confidence": 0.83,
+      "state": "present"
+    },
+    {
+      "type": "person",
+      "x": 0.508,
+      "y": 0.596,
+      "confidence": 0.74,
+      "state": "present"
+    },
+    {
+      "type": "person",
+      "x": 0.273,
+      "y": 0.691,
+      "confidence": 0.72,
+      "state": "present"
+    },
+    {
+      "type": "person",
+      "x": 0.369,
+      "y": 0.651,
+      "confidence": 0.72,
+      "state": "present"
+    },
+    {
+      "type": "person",
+      "x": 0.655,
+      "y": 0.626,
+      "confidence": 0.7,
+      "state": "present"
+    },
+    {
+      "type": "person",
+      "x": 0.695,
+      "y": 0.636,
+      "confidence": 0.68,
+      "state": "present"
+    },
+    {
+      "type": "chair",
+      "x": 0.246,
+      "y": 0.662,
+      "confidence": 0.68,
+      "state": "occupied"
+    },
+    {
+      "type": "person",
+      "x": 0.733,
+      "y": 0.661,
+      "confidence": 0.58,
+      "state": "present"
+    },
+    {
+      "type": "chair",
+      "x": 0.053,
+      "y": 0.836,
+      "confidence": 0.57,
+      "state": "occupied"
+    },
+    {
+      "type": "person",
+      "x": 0.784,
+      "y": 0.686,
+      "confidence": 0.56,
+      "state": "present"
+    },
+    {
+      "type": "laptop",
+      "x": 0.343,
+      "y": 0.809,
+      "confidence": 0.55,
+      "state": "unknown"
+    },
+    {
+      "type": "person",
+      "x": 0.433,
+      "y": 0.623,
+      "confidence": 0.51,
+      "state": "present"
+    },
+    {
+      "type": "air_conditioner",
+      "x": 0.55,
+      "y": 0.118,
+      "confidence": 0.44,
+      "state": "unknown"
+    },
+    {
+      "type": "chair",
+      "x": 0.053,
+      "y": 0.969,
+      "confidence": 0.38,
+      "state": "occupied"
+    },
+    {
+      "type": "person",
+      "x": 0.412,
+      "y": 0.638,
+      "confidence": 0.37,
+      "state": "present"
+    },
+    {
+      "type": "laptop",
+      "x": 0.82,
+      "y": 0.906,
+      "confidence": 0.26,
+      "state": "unknown"
+    }
+  ]
+}

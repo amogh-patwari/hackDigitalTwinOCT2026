@@ -1,0 +1,4 @@
+LLM_PROVIDER=openai
+LLM_API_KEY=AQ.Ab8RN6JdnMQzz4RHPvL5cTuQknxlDg94s88HOOAw1qH9Coq6SQ
+LLM_MODEL=gemini-3.8-flash
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
