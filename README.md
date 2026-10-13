@@ -9,9 +9,7 @@
 
 A unified, closed-loop building intelligence platform that executes an end-to-end data pipeline under a **single unified Streamlit application**:
 
-$$\mathbf{Computer\ Vision\ (Detection)} \;\longrightarrow\; \mathbf{3D\ Digital\ Twin\ (Physics\ \&\ Telemetry)} \;\longrightarrow\; \mathbf{GenAI\ (SCADA\ Optimization)}$$
 
----
 
 ## 📌 Table of Contents
 1. [System Architecture](#-system-architecture)
